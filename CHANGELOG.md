@@ -4,6 +4,10 @@ Follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and [SemV
 
 ## [Unreleased]
 
+### Added
+
+- Skyblock Builder 26.1.4 and its library LibX 26.1.2-7.0.8, for the void world and team islands.
+
 ## [0.1.0] - 2026-11-08
 
 First tagged build of Sky Frogs 2. This is a pre-alpha scaffold and it is not playable: there are no quests, no starter island and no pack scripts or configs yet. It exists to prove the dependency stack loads together on Minecraft 26.1.2 and to give the release pipeline something to ship.

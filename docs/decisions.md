@@ -188,6 +188,29 @@ Both were weighed and taken deliberately.
 
 ---
 
+## D-4: Worldgen stays on Skyblock Builder
+
+**Decided 2026-11-28.**
+
+The pack keeps Skyblock Builder (ChaoticTrials, CurseForge project 446691) for the void world and the starter island, as SF1 did. The datapack void world preset fallback is not taken.
+
+Pinned: Skyblock Builder `26.1.4` (CF file 9048404, beta, 2026-10-03) and its required library LibX `26.1.2-7.0.8` (CF file 9850860, alpha, 2026-11-27).
+
+### Why
+
+The blocker was that Skyblock Builder had no 26.x build. It does now: 26.1.2 NeoForge betas have been on CurseForge since 2026-09-27 (26.1.2, 26.1.3, 26.1.4). Keeping it keeps `/skyblock create` team islands, which the fallback would have dropped. The unvetted `sky-block-mod` lead ("Sky Block Builder", a different mod) is no longer needed.
+
+### Accepted risks
+
+- Both pins are pre-release: Skyblock Builder is a beta with no update since 2026-10-03, and LibX is an alpha. This is the same kind of risk the pack already takes on Productive Frogs 2.0.0-alpha.5.
+- Not yet launched together with the rest of the stack. Nothing has been tested in a world.
+
+### Not decided here
+
+The starter island itself (template, size, contents) and the Skyblock Builder config are not decided by this entry. They are worldgen design and need their own decision.
+
+---
+
 ## Open questions this log has not answered
 
 Carried from the retrospective's implications list, still undecided:
@@ -200,5 +223,5 @@ Carried from the retrospective's implications list, still undecided:
 
 ## Blockers found while scoping, not yet decided
 
-- **Skyblock Builder has no 26.x build.** Newest is 1.21.1 (21.1.34, 2026-08-06). Ex Deorum (4.0 for 26.1.2, 5.x for 26.2), FTB Quests (26.1.2.3) and KubeJS (8.0.4, 26.1.2 beta) have all made the jump; Skyblock Builder has not. This is the same mod that forced SF1's rollback from 1.21.11 to 1.21.1, and it is the one dependency with no substitute in the current list. The fallback is a datapack void world preset plus a structure-placed starter island, which drops the dependency but also drops `/skyblock create` team islands. Needs a decision.
+- ~~**Skyblock Builder has no 26.x build.**~~ Resolved 2026-11-28 by D-4: 26.1.2 betas exist and are pinned. Original note: Newest is 1.21.1 (21.1.34, 2026-08-06). Ex Deorum (4.0 for 26.1.2, 5.x for 26.2), FTB Quests (26.1.2.3) and KubeJS (8.0.4, 26.1.2 beta) have all made the jump; Skyblock Builder has not. This is the same mod that forced SF1's rollback from 1.21.11 to 1.21.1, and it is the one dependency with no substitute in the current list. The fallback is a datapack void world preset plus a structure-placed starter island, which drops the dependency but also drops `/skyblock create` team islands. Needs a decision.
 - **26.1.2 is the only version the whole stack shares.** KubeJS and FTB Quests have nothing for 26.2, and PF 2.x targets 26.1.2. So 26.2 is off the table until that changes, whatever happens with worldgen.

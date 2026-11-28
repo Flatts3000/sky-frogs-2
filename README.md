@@ -2,7 +2,7 @@
 
 The Minecraft 26.x sequel to [Sky Frogs](https://www.curseforge.com/minecraft/modpacks/sky-frogs), built around [Productive Frogs](https://www.curseforge.com/minecraft/mc-mods/productive-frogs) 2.x.
 
-**Status: scaffolding. Not playable, not released, no CurseForge project.**
+**Status: scaffolding. Not playable.** [CurseForge page](https://www.curseforge.com/minecraft/modpacks/sky-frogs-2); v0.1.0 is a scaffolding pre-release with no gameplay.
 
 ## What is decided
 

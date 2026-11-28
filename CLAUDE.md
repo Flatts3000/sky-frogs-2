@@ -9,8 +9,8 @@ There is no build, lint or test suite; the repo is a packwiz modpack (data only)
 - Refresh the index after any edit under `pack/`: `python tools/pack_refresh.py` (never bare `packwiz refresh`; see Project conventions).
 - Check for mod updates without applying: `cd pack && echo n | packwiz update --all`. Apply with `packwiz update --all -y`, then refresh.
 - Pin a CurseForge file: `cd pack && packwiz curseforge add --addon-id <project-id> --file-id <file-id> -y`. Alpha files need an explicit file ID; the CurseForge files page hides alphas by default.
-- `.github/workflows/` and `.githooks/` exist as empty, untracked directories. Nothing runs automatically.
-- The local repo has no git remote. `gh issue` / `gh pr` and `pr-review` fail until one is added.
+- Release: bump `version` in `pack/pack.toml`, cut the matching `CHANGELOG.md` section, then push a `vX.Y.Z` tag. `.github/workflows/release.yml` builds the CurseForge export, creates the GitHub release, uploads to CurseForge (project 1792029) and posts the notes to Discord. It is the only workflow; there is no PR CI. Dependabot opens weekly GitHub Actions bumps.
+- Remote: `origin` is `github.com/Flatts3000/sky-frogs-2` (public). `.githooks/` is empty.
 
 ## Architecture
 
@@ -22,8 +22,10 @@ There is no build, lint or test suite; the repo is a packwiz modpack (data only)
 
 **Sky Frogs 2** is the MC 26.x sequel to [Sky Frogs](../sky-frogs), built around
 [Productive Frogs 2.x](../productive-frogs). It is **scaffolding, pre-alpha, and
-not playable**. Nothing here has shipped and nothing here has a CurseForge
-project yet.
+not playable**. The CurseForge project exists
+([sky-frogs-2](https://www.curseforge.com/minecraft/modpacks/sky-frogs-2), ID
+1792029) and v0.1.0 shipped to it on 2026-11-08 as a scaffolding pre-release
+(CF file 9518213).
 
 This is a **separate repo, not a branch**, because Sky Frogs 1 is live and still
 being patched (v1.6.2, 2026-08-09) and will be its own CurseForge project with
@@ -135,10 +137,10 @@ mod configs, FTB Quests data, pack metadata, and docs.
 
 Honest inventory, so nobody assumes a thing exists:
 
-- No CI, no release workflow, no `.githooks` content
+- No PR CI (only the tag-driven release workflow), no `.githooks` content
 - No quest chapters, no KubeJS scripts, no configs
 - No `tools/` beyond `pack_refresh.py`; SF1's validator, generators and instance
   sync are **not** ported yet, and several are SF1-design-specific rather than
   portable
-- No CurseForge project, no branding, no README worth the name
+- No branding, no README worth the name
 - No dev instance

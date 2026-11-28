@@ -9,7 +9,8 @@ There is no build, lint or test suite; the repo is a packwiz modpack (data only)
 - Refresh the index after any edit under `pack/`: `python tools/pack_refresh.py` (never bare `packwiz refresh`; see Project conventions).
 - Check for mod updates without applying: `cd pack && echo n | packwiz update --all`. Apply with `packwiz update --all -y`, then refresh.
 - Pin a CurseForge file: `cd pack && packwiz curseforge add --addon-id <project-id> --file-id <file-id> -y`. Alpha files need an explicit file ID; the CurseForge files page hides alphas by default.
-- Release: bump `version` in `pack/pack.toml`, cut the matching `CHANGELOG.md` section, then push a `vX.Y.Z` tag. `.github/workflows/release.yml` builds the CurseForge export, creates the GitHub release, uploads to CurseForge (project 1792029) and posts the notes to Discord. It is the only workflow; there is no PR CI. Dependabot opens weekly GitHub Actions bumps.
+- Release: bump `version` in `pack/pack.toml`, cut the matching `CHANGELOG.md` section, then push a `vX.Y.Z` tag. `.github/workflows/release.yml` builds the CurseForge export, creates the GitHub release, uploads to CurseForge (project 1792029) and posts the notes to Discord. Dependabot opens weekly GitHub Actions bumps.
+- CI: `.github/workflows/check.yml` is the PR gate (required check `parse + tests`): the index must match the committed files and the CurseForge export must build. Docs-only PRs skip the pack job. Runs on `ubuntu-latest` only, never the AWS fleet, because the repo is public. Details in `docs/ci.md`.
 - Remote: `origin` is `github.com/Flatts3000/sky-frogs-2` (public). `.githooks/` is empty.
 
 ## Architecture
@@ -137,7 +138,7 @@ mod configs, FTB Quests data, pack metadata, and docs.
 
 Honest inventory, so nobody assumes a thing exists:
 
-- No PR CI (only the tag-driven release workflow), no `.githooks` content
+- No `.githooks` content, no nightly CI run
 - No quest chapters, no KubeJS scripts, no configs
 - No `tools/` beyond `pack_refresh.py`; SF1's validator, generators and instance
   sync are **not** ported yet, and several are SF1-design-specific rather than

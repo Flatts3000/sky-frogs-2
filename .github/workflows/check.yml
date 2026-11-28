@@ -1,0 +1,95 @@
+name: Check pack
+
+# The PR gate. The one check a packwiz pack can fail without a game launch: pack/index.toml
+# must hash exactly the bytes that are committed, and the CurseForge export must build.
+# Nothing else catches a stale index (see tools/pack_refresh.py for how one happens).
+#
+# Runner: ubuntu-latest, hardcoded on purpose. This repo is public, so it must never run on
+# self-hosted compute (fork PRs would run their code on our machines), and hosted minutes are
+# free for public repos. Do not swap in the CI_RUNNER expression. See docs/ci.md.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: changes
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lane: ${{ steps.lane.outputs.lane }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 1}
+      - name: Classifier tests
+        run: bash .github/scripts/test_classify_change.sh "$PWD/.github/scripts/classify_change.sh"
+      - name: Decide the lane
+        id: lane
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base=""; [ "$EVENT" = "pull_request" ] && base="$PR_BASE"
+          [ -n "$base" ] && git fetch --no-tags --depth=1 origin "$base"
+          bash .github/scripts/classify_change.sh "$base" HEAD
+
+  pack:
+    name: pack
+    needs: changes
+    if: needs.changes.outputs.lane != 'docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false # no go.sum in this repo (packwiz is `go install`-ed)
+
+      - name: Install packwiz
+        run: |
+          go install github.com/packwiz/packwiz@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Index matches the committed files
+        run: |
+          python3 tools/pack_refresh.py
+          if ! git diff --quiet -- pack/; then
+            echo "::error::pack/index.toml is stale. Run 'python tools/pack_refresh.py' and commit pack/index.toml and pack/pack.toml."
+            git diff --stat -- pack/
+            git diff -- pack/index.toml pack/pack.toml | head -60
+            exit 1
+          fi
+
+      - name: CurseForge export builds
+        run: |
+          cd pack
+          packwiz curseforge export
+          ls -l *.zip
+
+  gate:
+    name: parse + tests
+    if: always()
+    needs: [changes, pack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every needed job passed or was skipped on purpose
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "::error::a needed job ended $r"; exit 1 ;; esac
+          done

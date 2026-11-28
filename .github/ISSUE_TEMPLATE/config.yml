@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Questions & general discussion
     url: https://github.com/Flatts3000/sky-frogs-2/discussions
-    about: For usage questions, design ideas, or general chatter — please use Discussions rather than the issue tracker.
+    about: For usage questions, design ideas, or general chatter, please use Discussions rather than the issue tracker.
   - name: Productive Frogs (the underlying mod)
     url: https://github.com/Flatts3000/productive-frogs/issues
     about: Bugs in frog mechanics, slime behavior, or configurable froglight components belong in the mod's repo, not the pack.

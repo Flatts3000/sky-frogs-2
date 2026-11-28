@@ -22,7 +22,7 @@ assignees: []
 
 ## Fit with Existing Design
 
-<!-- Check the relevant docs: design_overview.md, progression.md, kubejs_overrides.md.
+<!-- Check the settled decisions in docs/decisions.md.
      Does your idea fit the v0.x scope or is it a v1.x stretch? -->
 
 - [ ] Fits v0.1 scope (core tier progression)

@@ -11,7 +11,7 @@ Updated: 2026-11-28
 
 ## In progress
 - 2026-11-28: PR CI (#2) and D-4 Skyblock Builder pin (#3) are merged. Next step: launch the pack once to prove Skyblock Builder and LibX load with the stack.
-- 2026-11-28: Branch protection on `main` requiring `parse + tests` is not set yet. Next step: set it, with the user's OK.
+- 2026-11-28: `main` has branch protection (no force push, conversation resolution) but no required status check. Next step: add `parse + tests` as required, with the user's OK.
 
 ## Pointers
 - `docs/ci.md` - runner, gate and lanes for this repo.

@@ -22,8 +22,7 @@ assignees: []
 
 ## Why It Fits
 
-<!-- The pack is intentionally curated. See docs/mod_list.md for the selection
-     criteria. Suggestions are evaluated against:
+<!-- The pack is intentionally curated. Suggestions are evaluated against:
        (a) does this supply a tier of resources frogs farm?
        (b) does this provide automation/logistics for the post-bootstrap economy?
        (c) does this round out skyblock fundamentals?

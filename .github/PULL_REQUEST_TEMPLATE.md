@@ -47,11 +47,11 @@
 
 ## Checklist
 
-- [ ] `packwiz refresh` runs cleanly inside `pack/` (skip if pre-packwiz scaffold work)
+- [ ] `python tools/pack_refresh.py` leaves `pack/` unchanged (CI checks this)
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
-- [ ] New mods (if any) are justified per [`docs/mod_list.md`](../docs/mod_list.md) selection criteria
+- [ ] New mods (if any) come with a one-paragraph justification
 - [ ] New Resource Slime variant JSONs use `neoforge:conditions → mod_loaded`
-- [ ] `CHANGELOG.md` updated under the relevant section (once it exists)
+- [ ] `CHANGELOG.md` updated under `[Unreleased]`
 
 ## Notes for Reviewer
 

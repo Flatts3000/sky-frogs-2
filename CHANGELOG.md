@@ -7,6 +7,7 @@ Follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and [SemV
 ### Added
 
 - Skyblock Builder 26.1.4 and its library LibX 26.1.2-7.0.8, for the void world and team islands.
+- A pull-request check that fails when the pack index is out of date or the CurseForge export does not build.
 
 ## [0.1.0] - 2026-11-08
 

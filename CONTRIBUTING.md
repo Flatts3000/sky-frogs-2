@@ -27,7 +27,7 @@ If you're not sure where something belongs, open a Discussion before writing cod
 ## Reporting Issues
 
 - **Pack bugs**: open an issue using the **Bug Report** template. Include the pack version, Minecraft version, NeoForge version, launcher (CurseForge / Prism / other), and steps to reproduce. Attach `latest.log` from `.minecraft/logs/` - long logs go in a gist.
-- **Mod inclusion / variant suggestions**: use the **Mod Suggestion** template. The pack is intentionally curated - most suggestions are declined per [`docs/mod_list.md`](./docs/mod_list.md). That's not a rejection of your taste; it's a scope decision. Suggestions that fit the existing tier structure or fill a clear gap are the ones most likely to land.
+- **Mod inclusion / variant suggestions**: use the **Mod Suggestion** template. The pack is intentionally curated, so most suggestions are declined. That's not a rejection of your taste; it's a scope decision. Suggestions that fit the existing tier structure or fill a clear gap are the ones most likely to land.
 - **Design / progression feedback**: use the **Feature Request** template. Frame it as the problem you're trying to solve, not just the change you want.
 - **General questions**: use [GitHub Discussions](https://github.com/Flatts3000/sky-frogs-2/discussions) rather than the issue tracker.
 
@@ -75,24 +75,24 @@ One logical change per commit. Squash trivially-related work locally before PR.
 
 ### Content Quality Expectations
 
-- **Stay in scope.** Don't add a mod, recipe override, or KubeJS rule that isn't motivated by the [progression](./docs/progression.md). The pack defines an intended path; the bar for breaking from it is high and needs a written rationale.
-- **Cross-mod compat is JSON, not Java.** When adding Resource Slime variants for a new mod, use `neoforge:conditions → mod_loaded` so the JSON is inert without that mod present. See [`docs/kubejs_overrides.md`](./docs/kubejs_overrides.md) Pillar 3.
+- **Stay in scope.** Don't add a mod, recipe override, or KubeJS rule that isn't motivated by a settled decision in [`docs/decisions.md`](./docs/decisions.md). The pack defines an intended path; the bar for breaking from it is high and needs a written rationale.
+- **Cross-mod compat is JSON, not Java.** When adding Resource Slime variants for a new mod, use `neoforge:conditions → mod_loaded` so the JSON is inert without that mod present.
 - **Quests are SNBT.** Edit chapter `.snbt` files directly, or use the in-game FTB Quests editor (creator mode) and copy the regenerated SNBT back into the repo. Keep chapter IDs stable - players in active worlds depend on them.
-- **Don't add mods casually.** Each new mod is a maintenance and load-time tax. PRs that add mods need a one-paragraph justification matching the [`docs/mod_list.md`](./docs/mod_list.md) selection criteria.
-- **Docs in the same PR.** Pack-level changes that affect player experience should update the relevant `/docs/*.md` file. If a design DRAFT becomes a decision because of your PR, drop the DRAFT banner and update the working assumptions in [`CLAUDE.md`](./CLAUDE.md).
+- **Don't add mods casually.** Each new mod is a maintenance and load-time tax. PRs that add mods need a one-paragraph justification.
+- **Docs in the same PR.** Pack-level changes that affect player experience should update the relevant `/docs/*.md` file. Design decisions are recorded in [`docs/decisions.md`](./docs/decisions.md); a PR that settles one adds its entry there.
 
 ### Adding a Resource Slime Variant
 
 Most variant contributions need no script changes - just a JSON drop:
 
-1. Add a JSON to `kubejs/data/skyfrogs/productivefrogs/slime_variant/<name>.json` following the schema in [`docs/kubejs_overrides.md`](./docs/kubejs_overrides.md) Pillar 3.
+1. Add a JSON to `kubejs/data/skyfrogs/productivefrogs/slime_variant/<name>.json` (the schema is Productive Frogs' own; ask in an issue first, since Sky Frogs 2 has no variants yet).
 2. Wrap in `neoforge:conditions → mod_loaded` if the variant is mod-specific.
 3. If the variant is part of a generated batch, add it to the manifest in `tools/slime_variant_codegen.py` (once that tool exists) rather than writing the JSON by hand.
 4. Open a PR with the new file plus a one-line `CHANGELOG.md` entry under `### Added`.
 
 ### Before You Open a PR
 
-1. `packwiz refresh` runs cleanly inside `pack/` (once the `pack/` tree exists).
+1. `python tools/pack_refresh.py` leaves `pack/` unchanged after your edits are committed. CI checks this on every PR.
 2. New `.snbt` quest files parse - open the pack in Minecraft and verify the chapter loads.
 3. New KubeJS scripts don't throw on `/reload` (check `latest.log`).
 4. Docs updated where relevant.

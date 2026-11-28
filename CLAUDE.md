@@ -58,6 +58,7 @@ what is genuinely undecided.
 | D-1 | Slime Milk and Mob Slurry never run dry. Bountiful + Endless catalysts disabled; Rapid + Teeming stay. |
 | D-2 | Cave Slimes do not spawn in a dark room. The pack adds nothing to natural spawning. |
 | D-3 | Slime balls come from sieving dirt on the Builders' Sieve (0.25, string mesh). Resolves D-2. |
+| D-4 | Worldgen stays on Skyblock Builder (26.1.4 beta + LibX alpha). The datapack void fallback is not taken. |
 
 ## Versioning targets
 
@@ -72,28 +73,19 @@ what is genuinely undecided.
 
 ## Blockers (read before planning anything)
 
-One blocker is open (2). Blocker 1 was resolved in fact and corrected in the SCRUB of 2026-11-08.
+No blocker is open. Blocker 1 was resolved in fact and corrected in the SCRUB of 2026-11-08; blocker 2 was resolved by D-4 on 2026-11-28.
 
 ### 1. Productive Frogs 2.x is not published - RESOLVED (corrected 2026-11-08)
 
 This was wrong. The CurseForge files page hides alpha files by default ("Show alpha files" is off), so the default view showed only the 1.21.1 releases and betas. With alphas shown, PF 2.0.0 alphas are published for 26.1.2 on NeoForge: alpha.2 (2026-07-09, file 8402058) and alpha.5 (2026-08-31, file 8774417), both type A. The newest is `v2.0.0-alpha.5`. There is no stable 2.0.0. Pinning with `packwiz cf add productive-frogs` needs alpha files allowed, and still needs to be tried. Verified by reading the CurseForge file pages on 2026-11-08.
 
-### 2. Skyblock Builder has no 26.x build
+### 2. Skyblock Builder has no 26.x build - RESOLVED (2026-11-28, D-4)
 
-Newest is 21.1.34 (1.21.1, 2026-08-06). This is the same mod that forced SF1's
-rollback from 1.21.11 to 1.21.1, and it is the one dependency in the list with no
-substitute.
-
-The fallback is a datapack void world preset plus a structure-placed starter
-island, which drops the dependency but also drops `/skyblock create` team
-islands. **Undecided** - see the decision log's blockers section. Whichever way
-it goes should be written up as D-4 before any worldgen work starts.
-
-Lead, unvetted (2026-11-08): a different mod, "Sky Block Builder" (CurseForge slug `sky-block-mod`), lists `SkyBlockMod-26.1.2-1.0.0` for NeoForge 26.1.2 (2026-07-06) with a skyblock world preset, island templates and team management. It is not ChaoticTrials' Skyblock Builder, and its licence, dependencies and feature parity have not been checked.
+The 2026-11-08 check missed it: Skyblock Builder has had 26.1.2 NeoForge betas on CurseForge since 2026-09-27 (newest 26.1.4, 2026-10-03, file 9048404), while its 1.21.1 line kept updating. D-4 keeps it, so `/skyblock create` team islands stay and the datapack fallback is not taken. It pulls LibX 26.1.2-7.0.8 (alpha). The `sky-block-mod` lead is dropped.
 
 ## Current pin state
 
-Seven mods (including the FTB Library, FTB Teams and Rhino dependencies), all verified present for 26.1.2:
+Nine mods (including the FTB Library, FTB Teams, Rhino and LibX dependencies), all verified present for 26.1.2:
 
 | Mod | Pin | Why |
 |---|---|---|
@@ -101,6 +93,7 @@ Seven mods (including the FTB Library, FTB Teams and Rhino dependencies), all ve
 | FTB Quests | 26.1.2.10 | quest book; pulls FTB Library + FTB Teams |
 | Ex Deorum | 4.0 | the Builders' Sieve, which D-3 makes load-bearing (5.x is 26.2-only, do not take it) |
 | Productive Frogs | 2.0.0-alpha.5 | the pack's central dependency; alpha only, there is no stable 2.x (CF file 8774417) |
+| Skyblock Builder | 26.1.4 | void world and starter island (D-4); beta (CF file 9048404); pulls LibX 26.1.2-7.0.8 (alpha, CF file 9850860) |
 
 FTB Library is at 26.1.2.12 and FTB Teams at 26.1.2.5 (pulled in by FTB Quests).
 

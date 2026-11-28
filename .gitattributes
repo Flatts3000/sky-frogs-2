@@ -30,3 +30,6 @@
 # Extensionless files that should still be LF
 LICENSE       text eol=lf
 NOTICE        text eol=lf
+
+# Shell scripts run on the Linux runner
+*.sh          text eol=lf
